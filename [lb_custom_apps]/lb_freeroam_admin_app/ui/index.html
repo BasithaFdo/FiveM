@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeRoam Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">SERVER CONTROL</span>
+                <h1>FreeRoam Admin</h1>
+            </div>
+            <div class="admin-badge"><span class="status-dot"></span><span id="adminName">Checking access</span></div>
+        </header>
+
+        <nav class="tabs" aria-label="Admin sections">
+            <button class="tab active" data-tab="overview" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-8H9v8H3Z"/></svg><span aria-hidden="true">Home</span></button>
+            <button class="tab" data-tab="vehicles" aria-label="Cars" title="Cars"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 17v-6l3-6h12l3 6v6H3Zm0-6h18M6 14h2m8 0h2M5 17v3m14-3v3"/></svg><span aria-hidden="true">Cars</span></button>
+            <button class="tab" data-tab="weapons" aria-label="Weapons" title="Weapons"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><span aria-hidden="true">Weapons</span></button>
+            <button class="tab" data-tab="peds" aria-label="Peds" title="Peds"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg><span aria-hidden="true">Peds</span></button>
+            <button class="tab" data-tab="world" aria-label="World" title="World"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg><span aria-hidden="true">World</span></button>
+        </nav>
+
+        <main id="content" aria-live="polite">
+            <section class="panel active" data-panel="overview">
+                <h3>Player controls</h3>
+                <div class="action-grid three">
+                    <button class="action-card" data-action="heal"><span class="icon green">+</span><strong>Heal</strong><small>Restore health</small></button>
+                    <button class="action-card" data-action="armor"><span class="icon blue">◇</span><strong>Armor</strong><small>Set to 100%</small></button>
+                    <button class="action-card" data-action="noclip"><span class="icon purple">↗</span><strong>Noclip</strong><small id="noclipState">Currently off</small></button>
+                    <button class="action-card wide" data-action="revive"><span class="icon red">♥</span><strong>Revive</strong><small>Closest within 7.5 m</small></button>
+                </div>
+
+                <h3>Events</h3>
+                <div class="event-list">
+                    <article class="event-card">
+                        <div><span class="icon red">Z</span><div><strong>Zombie attack</strong><small data-resource="lb_zombie_script">Checking resource</small></div></div>
+                        <div class="button-pair"><button data-action="zombiesStart">Start</button><button class="danger" data-action="zombiesStop">Stop</button></div>
+                    </article>
+                    <article class="event-card">
+                        <div><span class="icon pink">日</span><div><strong>Japan</strong><small>Teleport and return</small></div></div>
+                        <div class="button-pair"><button data-action="japanStart">Go</button><button data-action="japanStop">Return</button></div>
+                    </article>
+                </div>
+
+                <h3>Tools</h3>
+                <div id="launchers" class="launcher-list"></div>
+            </section>
+
+            <section class="panel" data-panel="vehicles">
+                <div class="section-head"><div><span class="eyebrow">GARAGE</span><h2>Vehicles</h2></div><button class="danger compact" data-action="deleteVehicle">Delete nearby</button></div>
+                <h3>Vehicle controls</h3>
+                <div class="action-grid">
+                    <button class="action-card" data-action="boostVehicle"><span class="icon purple">TX</span><strong>txAdmin Boost</strong><small>Boost current vehicle</small></button>
+                    <button id="vehicleGodmodeButton" class="action-card" data-action="vehicleGodmode" aria-pressed="false"><span class="icon green">G</span><strong>Vehicle Godmode</strong><small id="vehicleGodmodeState">Currently off</small></button>
+                </div>
+                <h3>Spawn vehicle</h3>
+                <form id="vehicleForm" class="inline-form">
+                    <input id="vehicleModel" autocomplete="off" maxlength="80" placeholder="Custom model, e.g. sultanrs" required>
+                    <button type="submit">Spawn</button>
+                </form>
+                <h3>Quick spawn</h3>
+                <div class="filter-wrap"><input type="search" data-filter="vehicleList" aria-label="Search vehicles" placeholder="Search vehicles"></div><div id="vehicleList" class="list"></div>
+            </section>
+
+            <section class="panel" data-panel="weapons">
+                <div class="section-head"><div><span class="eyebrow">LOADOUT</span><h2>Weapons</h2></div><button class="compact" data-action="giveAllWeapons">Give all</button></div>
+                <p class="section-copy">Each weapon includes its configured ammunition.</p>
+                <div class="filter-wrap"><input type="search" data-filter="weaponList" aria-label="Search weapons" placeholder="Search weapons"></div><div id="weaponList" class="list"></div>
+            </section>
+
+            <section class="panel" data-panel="peds">
+                <div class="section-head"><div><span class="eyebrow">APPEARANCE</span><h2>Ped models</h2></div><button id="restorePed" class="compact">Restore</button></div>
+                <form id="pedForm" class="inline-form">
+                    <input id="pedModel" autocomplete="off" maxlength="80" placeholder="Custom ped model" required>
+                    <button type="submit">Apply</button>
+                </form>
+                <div class="filter-wrap"><input id="pedFilter" autocomplete="off" placeholder="Filter addon peds..."></div>
+                <div id="pedList" class="list dense"></div>
+            </section>
+
+            <section class="panel" data-panel="world">
+                <div class="section-head"><div><span class="eyebrow">ENVIRONMENT</span><h2>World</h2></div></div>
+                <h3>Server time</h3>
+                <form id="timeForm" class="time-form">
+                    <label>Hour<input id="timeHour" type="number" min="0" max="23" value="12" required></label>
+                    <label>Minute<input id="timeMinute" type="number" min="0" max="59" value="0" required></label>
+                    <button type="submit">Set</button>
+                </form>
+                <h3>Weather</h3>
+                <button type="button" id="open-weather" aria-haspopup="dialog">Choose weather</button>
+            </section>
+        </main>
+
+        <div id="loading" class="loading"><span></span><p>Connecting to server...</p></div>
+        <div id="toast" class="toast" role="status"></div>
+    </div>
+    <dialog class="lb-sheet" id="weather-sheet" aria-labelledby="weather-title"><h2 id="weather-title">Choose weather</h2><div id="weatherList" class="weather-grid"></div><div class="dialog-actions"><button type="button" id="close-weather">Cancel</button></div></dialog>
+    <script src="app.js"></script>
+</body>
+</html>

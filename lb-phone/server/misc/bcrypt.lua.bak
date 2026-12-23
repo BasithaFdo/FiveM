@@ -1,0 +1,48 @@
+
+local L0_1, L1_1, L2_1
+L0_1 = GetPasswordHash
+L1_1 = VerifyPasswordHash
+function L2_1(A0_2)
+  local L1_2, L2_2, L3_2
+  L1_2 = GetResourceState
+  L2_2 = "loaf_bcrypt"
+  L1_2 = L1_2(L2_2)
+  if "started" ~= L1_2 then
+    L1_2 = L0_1
+    L2_2 = A0_2
+    return L1_2(L2_2)
+  end
+  L1_2 = debugprint
+  L2_2 = "Using loaf_bcrypt for password hashing"
+  L1_2(L2_2)
+  L1_2 = exports
+  L1_2 = L1_2.loaf_bcrypt
+  L2_2 = L1_2
+  L1_2 = L1_2.GetPasswordHash
+  L3_2 = A0_2
+  return L1_2(L2_2, L3_2)
+end
+GetPasswordHash = L2_1
+function L2_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = GetResourceState
+  L3_2 = "loaf_bcrypt"
+  L2_2 = L2_2(L3_2)
+  if "started" ~= L2_2 then
+    L2_2 = L1_1
+    L3_2 = A0_2
+    L4_2 = A1_2
+    return L2_2(L3_2, L4_2)
+  end
+  L2_2 = debugprint
+  L3_2 = "Using loaf_bcrypt for password verification"
+  L2_2(L3_2)
+  L2_2 = exports
+  L2_2 = L2_2.loaf_bcrypt
+  L3_2 = L2_2
+  L2_2 = L2_2.VerifyPasswordHash
+  L4_2 = A0_2
+  L5_2 = A1_2
+  return L2_2(L3_2, L4_2, L5_2)
+end
+VerifyPasswordHash = L2_1

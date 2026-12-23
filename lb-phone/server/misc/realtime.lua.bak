@@ -1,0 +1,1055 @@
+
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1, L12_1, L13_1, L14_1, L15_1, L16_1, L17_1, L18_1, L19_1, L20_1, L21_1, L22_1
+L0_1 = GetConvar
+L1_1 = "CLOUDFLARE_REALTIME_SFU_APP_ID"
+L2_1 = ""
+L0_1 = L0_1(L1_1, L2_1)
+L1_1 = GetConvar
+L2_1 = "CLOUDFLARE_REALTIME_SFU_APP_SECRET"
+L3_1 = ""
+L1_1 = L1_1(L2_1, L3_1)
+if "" ~= L0_1 and "" ~= L1_1 then
+  L2_1 = {}
+  L2_1.AppID = L0_1
+  L2_1.AppSecret = L1_1
+  CLOUDFLARE_REALTIME = L2_1
+end
+L2_1 = CLOUDFLARE_REALTIME
+if L2_1 then
+  L2_1 = CLOUDFLARE_REALTIME
+  L2_1 = L2_1.AppID
+  if "" ~= L2_1 then
+    L2_1 = CLOUDFLARE_REALTIME
+    L2_1 = L2_1.AppID
+    if "APP_ID_HERE" ~= L2_1 then
+      goto lbl_32
+    end
+  end
+  CLOUDFLARE_REALTIME = nil
+  goto lbl_41
+  ::lbl_32::
+  L2_1 = CLOUDFLARE_REALTIME
+  L2_1 = L2_1.AppSecret
+  if "" ~= L2_1 then
+    L2_1 = CLOUDFLARE_REALTIME
+    L2_1 = L2_1.AppSecret
+    if "APP_SECRET_HERE" ~= L2_1 then
+      goto lbl_41
+    end
+  end
+  CLOUDFLARE_REALTIME = nil
+end
+::lbl_41::
+L2_1 = CLOUDFLARE_REALTIME
+if L2_1 then
+  L2_1 = Config
+  L2_1 = L2_1.VideoStream
+  L2_1 = L2_1.RealtimeSFU
+  L2_1 = true == L2_1
+end
+L3_1 = Config
+L3_1 = L3_1.VideoStream
+L3_1 = L3_1.RealtimeSFU
+if true == L3_1 then
+  L3_1 = CLOUDFLARE_REALTIME
+  if not L3_1 then
+    L3_1 = infoprint
+    L4_1 = "error"
+    L5_1 = "Cloudflare Realtime is enabled, but its AppID or AppSecret is missing in lb-phone/server/apiKeys.lua. You can also set them using the server convars CLOUDFLARE_REALTIME_SFU_APP_ID and CLOUDFLARE_REALTIME_SFU_APP_SECRET."
+    L3_1(L4_1, L5_1)
+  end
+end
+L3_1 = {}
+L4_1 = {}
+L5_1 = {}
+L6_1 = 0
+L7_1 = {}
+function L8_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2
+  L3_2 = L2_1
+  if not L3_2 then
+    return
+  end
+  L3_2 = PerformHttpRequestAwait
+  L4_2 = "https://rtc.live.cloudflare.com/v1/apps/"
+  L5_2 = CLOUDFLARE_REALTIME
+  L5_2 = L5_2.AppID
+  L6_2 = A1_2
+  L4_2 = L4_2 .. L5_2 .. L6_2
+  L5_2 = A0_2
+  if A2_2 then
+    L6_2 = json
+    L6_2 = L6_2.encode
+    L7_2 = A2_2
+    L6_2 = L6_2(L7_2)
+    if L6_2 then
+      goto lbl_21
+    end
+  end
+  L6_2 = ""
+  ::lbl_21::
+  L7_2 = {}
+  L8_2 = "Bearer "
+  L9_2 = CLOUDFLARE_REALTIME
+  L9_2 = L9_2.AppSecret
+  L8_2 = L8_2 .. L9_2
+  L7_2.Authorization = L8_2
+  L7_2["Content-Type"] = "application/json"
+  L7_2.Accept = "application/json"
+  L3_2, L4_2, L5_2, L6_2 = L3_2(L4_2, L5_2, L6_2, L7_2)
+  L7_2 = 200
+  if not (L3_2 < L7_2) then
+    L7_2 = 300
+    if not (L3_2 >= L7_2) then
+      goto lbl_60
+    end
+  end
+  L7_2 = infoprint
+  L8_2 = "error"
+  L9_2 = "Cloudflare Realtime request failed. Status: "
+  L10_2 = L3_2
+  L9_2 = L9_2 .. L10_2
+  L7_2(L8_2, L9_2)
+  L7_2 = debugprint
+  L8_2 = "Path:"
+  L9_2 = A1_2
+  L7_2(L8_2, L9_2)
+  L7_2 = debugprint
+  L8_2 = "Body:"
+  L9_2 = L4_2
+  L7_2(L8_2, L9_2)
+  L7_2 = debugprint
+  L8_2 = "Headers:"
+  L9_2 = L5_2
+  L7_2(L8_2, L9_2)
+  L7_2 = debugprint
+  L8_2 = "Error:"
+  L9_2 = L6_2
+  L7_2(L8_2, L9_2)
+  do return end
+  ::lbl_60::
+  L7_2 = {}
+  if L4_2 and "" ~= L4_2 then
+    L8_2 = pcall
+    L9_2 = json
+    L9_2 = L9_2.decode
+    L10_2 = L4_2
+    L8_2, L9_2 = L8_2(L9_2, L10_2)
+    if L8_2 then
+      L10_2 = type
+      L11_2 = L9_2
+      L10_2 = L10_2(L11_2)
+      if "table" == L10_2 then
+        goto lbl_89
+      end
+    end
+    L10_2 = infoprint
+    L11_2 = "error"
+    L12_2 = "Cloudflare Realtime returned an invalid response for "
+    L13_2 = A1_2
+    L12_2 = L12_2 .. L13_2
+    L10_2(L11_2, L12_2)
+    L10_2 = debugprint
+    L11_2 = "Body:"
+    L12_2 = L4_2
+    L10_2(L11_2, L12_2)
+    do return end
+    ::lbl_89::
+    L7_2 = L9_2
+  end
+  L8_2 = L7_2.errorCode
+  if L8_2 then
+    L8_2 = infoprint
+    L9_2 = "error"
+    L10_2 = "Cloudflare Realtime error: "
+    L11_2 = L7_2.errorDescription
+    if not L11_2 then
+      L11_2 = L7_2.errorCode
+    end
+    L10_2 = L10_2 .. L11_2
+    L8_2(L9_2, L10_2)
+    return
+  end
+  return L7_2
+end
+function L9_1(A0_2)
+  local L1_2, L2_2, L3_2
+  L1_2 = type
+  L2_2 = A0_2
+  L1_2 = L1_2(L2_2)
+  if "table" == L1_2 then
+    L1_2 = type
+    L2_2 = A0_2.sessionId
+    L1_2 = L1_2(L2_2)
+    if "string" == L1_2 then
+      L1_2 = type
+      L2_2 = A0_2.trackName
+      L1_2 = L1_2(L2_2)
+      if "string" == L1_2 then
+        goto lbl_17
+      end
+    end
+  end
+  do return end
+  ::lbl_17::
+  L1_2 = A0_2.sessionId
+  L2_2 = ":"
+  L3_2 = A0_2.trackName
+  L1_2 = L1_2 .. L2_2 .. L3_2
+  return L1_2
+end
+function L10_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2
+  L1_2 = pairs
+  L2_2 = L5_1
+  L1_2, L2_2, L3_2, L4_2 = L1_2(L2_2)
+  for L5_2, L6_2 in L1_2, L2_2, L3_2, L4_2 do
+    L7_2 = L6_2.tracks
+    L7_2[A0_2] = nil
+  end
+end
+function L11_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2
+  L2_2 = L9_1
+  L3_2 = A1_2
+  L2_2 = L2_2(L3_2)
+  L3_2 = L2_1
+  if not L3_2 or not L2_2 then
+    return
+  end
+  L4_2 = A1_2.sessionId
+  L3_2 = L3_1
+  L3_2 = L3_2[L4_2]
+  if L3_2 then
+    L4_2 = L3_2.source
+    if L4_2 == A0_2 then
+      goto lbl_19
+    end
+  end
+  do return end
+  ::lbl_19::
+  L4_2 = pairs
+  L5_2 = L3_2.tracks
+  L4_2, L5_2, L6_2, L7_2 = L4_2(L5_2)
+  for L8_2, L9_2 in L4_2, L5_2, L6_2, L7_2 do
+    L10_2 = L9_2.location
+    if "local" == L10_2 then
+      L10_2 = L9_2.trackName
+      L11_2 = A1_2.trackName
+      if L10_2 == L11_2 then
+        L10_2 = {}
+        L11_2 = A1_2.sessionId
+        L10_2.sessionId = L11_2
+        L11_2 = A1_2.trackName
+        L10_2.trackName = L11_2
+        return L10_2
+      end
+    end
+  end
+end
+GetRealtimePublishedTrack = L11_1
+function L11_1(A0_2)
+  local L1_2, L2_2
+  L1_2 = L6_1
+  L1_2 = L1_2 + 1
+  L6_1 = L1_2
+  L1_2 = L6_1
+  L2_2 = L7_1
+  L2_2[L1_2] = A0_2
+  return L1_2
+end
+AddRealtimePublishValidator = L11_1
+function L11_1(A0_2)
+  local L1_2
+  L1_2 = L7_1
+  L1_2[A0_2] = nil
+end
+RemoveRealtimePublishValidator = L11_1
+function L11_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2
+  L3_2 = next
+  L4_2 = L7_1
+  L3_2 = L3_2(L4_2)
+  if not L3_2 then
+    L3_2 = infoprint
+    L4_2 = "warning"
+    L5_2 = "No Realtime publish validators registered, denying track publish request."
+    L3_2(L4_2, L5_2)
+    L3_2 = false
+    return L3_2
+  end
+  L3_2 = pairs
+  L4_2 = L7_1
+  L3_2, L4_2, L5_2, L6_2 = L3_2(L4_2)
+  for L7_2, L8_2 in L3_2, L4_2, L5_2, L6_2 do
+    L9_2 = L8_2
+    L10_2 = A0_2
+    L11_2 = A1_2
+    L12_2 = A2_2
+    L9_2 = L9_2(L10_2, L11_2, L12_2)
+    if L9_2 then
+      L9_2 = true
+      return L9_2
+    end
+  end
+  L3_2 = false
+  return L3_2
+end
+function L12_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
+  L3_2 = L2_1
+  if L3_2 then
+    L3_2 = type
+    L4_2 = A0_2
+    L3_2 = L3_2(L4_2)
+    if "string" == L3_2 and "" ~= A0_2 then
+      L3_2 = #A0_2
+      if not (L3_2 > 128) then
+        goto lbl_16
+      end
+    end
+  end
+  L3_2 = false
+  do return L3_2 end
+  ::lbl_16::
+  if not A1_2 then
+    L3_2 = {}
+    A1_2 = L3_2
+  end
+  if not A2_2 then
+    L3_2 = {}
+    A2_2 = L3_2
+  end
+  L3_2 = {}
+  L4_2 = {}
+  L3_2.members = L4_2
+  L4_2 = {}
+  L3_2.tracks = L4_2
+  L4_2 = 1
+  L5_2 = #A1_2
+  L6_2 = 1
+  for L7_2 = L4_2, L5_2, L6_2 do
+    L8_2 = type
+    L9_2 = A1_2[L7_2]
+    L8_2 = L8_2(L9_2)
+    if "number" == L8_2 then
+      L8_2 = L3_2.members
+      L9_2 = A1_2[L7_2]
+      L8_2[L9_2] = true
+    end
+  end
+  L4_2 = 1
+  L5_2 = #A2_2
+  L6_2 = 1
+  for L7_2 = L4_2, L5_2, L6_2 do
+    L8_2 = L9_1
+    L9_2 = A2_2[L7_2]
+    L8_2 = L8_2(L9_2)
+    if L8_2 then
+      L9_2 = L3_2.tracks
+      L9_2[L8_2] = true
+    end
+  end
+  L4_2 = L5_1
+  L4_2[A0_2] = L3_2
+  L4_2 = true
+  return L4_2
+end
+CreateRealtimeRoom = L12_1
+function L12_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L2_2 = L5_1
+  L2_2 = L2_2[A0_2]
+  if L2_2 then
+    L3_2 = type
+    L4_2 = A1_2
+    L3_2 = L3_2(L4_2)
+    if "number" == L3_2 then
+      L3_2 = L2_2.members
+      L3_2[A1_2] = true
+    end
+  end
+end
+AddRealtimeRoomMember = L12_1
+function L12_1(A0_2, A1_2)
+  local L2_2, L3_2
+  L2_2 = L5_1
+  L2_2 = L2_2[A0_2]
+  if L2_2 then
+    L3_2 = L2_2.members
+    L3_2[A1_2] = nil
+  end
+end
+RemoveRealtimeRoomMember = L12_1
+function L12_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L2_2 = L5_1
+  L2_2 = L2_2[A0_2]
+  L3_2 = L9_1
+  L4_2 = A1_2
+  L3_2 = L3_2(L4_2)
+  if L2_2 and L3_2 then
+    L4_2 = L2_2.tracks
+    L4_2[L3_2] = true
+  end
+end
+AddRealtimeRoomTrack = L12_1
+function L12_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L2_2 = L5_1
+  L2_2 = L2_2[A0_2]
+  L3_2 = L9_1
+  L4_2 = A1_2
+  L3_2 = L3_2(L4_2)
+  if L2_2 and L3_2 then
+    L4_2 = L2_2.tracks
+    L4_2[L3_2] = nil
+  end
+end
+RemoveRealtimeRoomTrack = L12_1
+function L12_1(A0_2)
+  local L1_2
+  L1_2 = L5_1
+  L1_2[A0_2] = nil
+end
+DeleteRealtimeRoom = L12_1
+function L12_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
+  L2_2 = L9_1
+  L3_2 = A1_2
+  L2_2 = L2_2(L3_2)
+  if not L2_2 then
+    L3_2 = false
+    return L3_2
+  end
+  L3_2 = pairs
+  L4_2 = L5_1
+  L3_2, L4_2, L5_2, L6_2 = L3_2(L4_2)
+  for L7_2, L8_2 in L3_2, L4_2, L5_2, L6_2 do
+    L9_2 = L8_2.members
+    L9_2 = L9_2[A0_2]
+    if L9_2 then
+      L9_2 = L8_2.tracks
+      L9_2 = L9_2[L2_2]
+      if L9_2 then
+        L9_2 = true
+        return L9_2
+      end
+    end
+  end
+  L3_2 = false
+  return L3_2
+end
+function L13_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2
+  L2_2 = L4_1
+  L2_2 = L2_2[A0_2]
+  L3_2 = L3_1
+  L3_2 = L3_2[A1_2]
+  L4_2 = L2_2 or L4_2
+  if L2_2 then
+    L4_2 = L2_2[A1_2]
+  end
+  if L4_2 and L3_2 then
+    L4_2 = L3_2.source
+    if L4_2 == A0_2 then
+      goto lbl_16
+    end
+  end
+  do return end
+  ::lbl_16::
+  L4_2 = L3_1
+  L4_2[A1_2] = nil
+  L2_2[A1_2] = nil
+  L4_2 = next
+  L5_2 = L2_2
+  L4_2 = L4_2(L5_2)
+  if not L4_2 then
+    L4_2 = L4_1
+    L4_2[A0_2] = nil
+  end
+  L4_2 = {}
+  L5_2 = pairs
+  L6_2 = L3_2.tracks
+  L5_2, L6_2, L7_2, L8_2 = L5_2(L6_2)
+  for L9_2, L10_2 in L5_2, L6_2, L7_2, L8_2 do
+    L11_2 = L10_2.mid
+    if L11_2 then
+      L11_2 = #L4_2
+      L11_2 = L11_2 + 1
+      L12_2 = {}
+      L13_2 = L10_2.mid
+      L12_2.mid = L13_2
+      L4_2[L11_2] = L12_2
+    end
+    L11_2 = L10_2.location
+    if "local" == L11_2 then
+      L11_2 = L10_1
+      L12_2 = A1_2
+      L13_2 = ":"
+      L14_2 = L10_2.trackName
+      L12_2 = L12_2 .. L13_2 .. L14_2
+      L11_2(L12_2)
+    end
+  end
+  L5_2 = #L4_2
+  if L5_2 > 0 then
+    L5_2 = L8_1
+    L6_2 = "PUT"
+    L7_2 = "/sessions/"
+    L8_2 = A1_2
+    L9_2 = "/tracks/close"
+    L7_2 = L7_2 .. L8_2 .. L9_2
+    L8_2 = {}
+    L8_2.tracks = L4_2
+    L8_2.force = true
+    L5_2(L6_2, L7_2, L8_2)
+  end
+end
+ReleaseRealtimeSession = L13_1
+function L13_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = {}
+  L2_2 = pairs
+  L3_2 = L4_1
+  L3_2 = L3_2[A0_2]
+  if not L3_2 then
+    L3_2 = {}
+  end
+  L2_2, L3_2, L4_2, L5_2 = L2_2(L3_2)
+  for L6_2 in L2_2, L3_2, L4_2, L5_2 do
+    L7_2 = #L1_2
+    L7_2 = L7_2 + 1
+    L1_2[L7_2] = L6_2
+  end
+  L2_2 = 1
+  L3_2 = #L1_2
+  L4_2 = 1
+  for L5_2 = L2_2, L3_2, L4_2 do
+    L6_2 = ReleaseRealtimeSession
+    L7_2 = A0_2
+    L8_2 = L1_2[L5_2]
+    L6_2(L7_2, L8_2)
+  end
+  L2_2 = pairs
+  L3_2 = L5_1
+  L2_2, L3_2, L4_2, L5_2 = L2_2(L3_2)
+  for L6_2, L7_2 in L2_2, L3_2, L4_2, L5_2 do
+    L8_2 = L7_2.members
+    L8_2[A0_2] = nil
+  end
+end
+ReleaseRealtimeSessions = L13_1
+function L13_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = 0
+  L2_2 = pairs
+  L3_2 = L4_1
+  L3_2 = L3_2[A0_2]
+  if not L3_2 then
+    L3_2 = {}
+  end
+  L2_2, L3_2, L4_2, L5_2 = L2_2(L3_2)
+  for L6_2 in L2_2, L3_2, L4_2, L5_2 do
+    L1_2 = L1_2 + 1
+  end
+  if L1_2 >= 4 then
+    L2_2 = false
+    return L2_2
+  end
+  L2_2 = L8_1
+  L3_2 = "POST"
+  L4_2 = "/sessions/new"
+  L2_2 = L2_2(L3_2, L4_2)
+  if L2_2 then
+    L3_2 = L2_2.sessionId
+    if L3_2 then
+      goto lbl_31
+    end
+  end
+  L3_2 = false
+  do return L3_2 end
+  ::lbl_31::
+  L4_2 = L2_2.sessionId
+  L3_2 = L3_1
+  L5_2 = {}
+  L5_2.source = A0_2
+  L6_2 = {}
+  L5_2.tracks = L6_2
+  L3_2[L4_2] = L5_2
+  L3_2 = L4_1
+  L4_2 = L4_1
+  L4_2 = L4_2[A0_2]
+  if not L4_2 then
+    L4_2 = {}
+  end
+  L3_2[A0_2] = L4_2
+  L3_2 = L4_1
+  L3_2 = L3_2[A0_2]
+  L4_2 = L2_2.sessionId
+  L3_2[L4_2] = true
+  L3_2 = {}
+  L4_2 = L2_2.sessionId
+  L3_2.sessionId = L4_2
+  return L3_2
+end
+function L14_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2
+  L3_2 = A1_2.sessionDescription
+  L4_2 = A1_2.track
+  L5_2 = A1_2.context
+  L6_2 = 0
+  L7_2 = pairs
+  L8_2 = A2_2.tracks
+  L7_2, L8_2, L9_2, L10_2 = L7_2(L8_2)
+  for L11_2, L12_2 in L7_2, L8_2, L9_2, L10_2 do
+    L13_2 = L12_2.location
+    if "local" == L13_2 then
+      L6_2 = L6_2 + 1
+    end
+  end
+  if not (L6_2 >= 4) then
+    L7_2 = type
+    L8_2 = L5_2
+    L7_2 = L7_2(L8_2)
+    if "string" == L7_2 and "" ~= L5_2 then
+      L7_2 = #L5_2
+      if not (L7_2 > 64) then
+        L7_2 = type
+        L8_2 = L3_2
+        L7_2 = L7_2(L8_2)
+        if "table" == L7_2 then
+          L7_2 = L3_2.type
+          if "offer" == L7_2 then
+            L7_2 = type
+            L8_2 = L3_2.sdp
+            L7_2 = L7_2(L8_2)
+            if "string" == L7_2 then
+              L7_2 = L3_2.sdp
+              L7_2 = #L7_2
+              L8_2 = 200000
+              if not (L7_2 > L8_2) then
+                L7_2 = type
+                L8_2 = L4_2
+                L7_2 = L7_2(L8_2)
+                if "table" == L7_2 then
+                  L7_2 = type
+                  L8_2 = L4_2.mid
+                  L7_2 = L7_2(L8_2)
+                  if "string" == L7_2 then
+                    L7_2 = type
+                    L8_2 = L4_2.trackName
+                    L7_2 = L7_2(L8_2)
+                    if "string" == L7_2 then
+                      L7_2 = L4_2.trackName
+                      L7_2 = #L7_2
+                      L8_2 = 256
+                      if not (L7_2 > L8_2) then
+                        goto lbl_69
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  L7_2 = false
+  do return L7_2 end
+  ::lbl_69::
+  L7_2 = L11_1
+  L8_2 = A0_2
+  L9_2 = L5_2
+  L10_2 = L4_2
+  L7_2 = L7_2(L8_2, L9_2, L10_2)
+  if not L7_2 then
+    L7_2 = false
+    return L7_2
+  end
+  L7_2 = L8_1
+  L8_2 = "POST"
+  L9_2 = "/sessions/"
+  L10_2 = A1_2.sessionId
+  L11_2 = "/tracks/new"
+  L9_2 = L9_2 .. L10_2 .. L11_2
+  L10_2 = {}
+  L10_2.sessionDescription = L3_2
+  L11_2 = {}
+  L12_2 = {}
+  L12_2.location = "local"
+  L13_2 = L4_2.mid
+  L12_2.mid = L13_2
+  L13_2 = L4_2.trackName
+  L12_2.trackName = L13_2
+  L11_2[1] = L12_2
+  L10_2.tracks = L11_2
+  L7_2 = L7_2(L8_2, L9_2, L10_2)
+  if L7_2 then
+    L8_2 = L7_2.sessionDescription
+    if L8_2 then
+      L8_2 = type
+      L9_2 = L7_2.tracks
+      L8_2 = L8_2(L9_2)
+      if "table" == L8_2 then
+        L8_2 = L7_2.tracks
+        L8_2 = L8_2[1]
+        if L8_2 then
+          goto lbl_115
+        end
+      end
+    end
+  end
+  L8_2 = false
+  do return L8_2 end
+  ::lbl_115::
+  L8_2 = L7_2.tracks
+  L8_2 = L8_2[1]
+  L9_2 = L8_2.trackName
+  if not L9_2 then
+    L9_2 = L4_2.trackName
+  end
+  L10_2 = A2_2.tracks
+  L11_2 = "local:"
+  L12_2 = L9_2
+  L11_2 = L11_2 .. L12_2
+  L12_2 = {}
+  L12_2.location = "local"
+  L13_2 = L8_2.mid
+  if not L13_2 then
+    L13_2 = L4_2.mid
+  end
+  L12_2.mid = L13_2
+  L12_2.trackName = L9_2
+  L10_2[L11_2] = L12_2
+  return L7_2
+end
+function L15_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2
+  L3_2 = type
+  L4_2 = A1_2.tracks
+  L3_2 = L3_2(L4_2)
+  if "table" == L3_2 then
+    L3_2 = A1_2.tracks
+    L3_2 = #L3_2
+    if 0 ~= L3_2 then
+      L3_2 = A1_2.tracks
+      L3_2 = #L3_2
+      if not (L3_2 > 8) then
+        goto lbl_16
+      end
+    end
+  end
+  L3_2 = false
+  do return L3_2 end
+  ::lbl_16::
+  L3_2 = {}
+  L4_2 = 1
+  L5_2 = A1_2.tracks
+  L5_2 = #L5_2
+  L6_2 = 1
+  for L7_2 = L4_2, L5_2, L6_2 do
+    L8_2 = A1_2.tracks
+    L8_2 = L8_2[L7_2]
+    L9_2 = type
+    L10_2 = L8_2
+    L9_2 = L9_2(L10_2)
+    if "table" == L9_2 then
+      L9_2 = type
+      L10_2 = L8_2.sessionId
+      L9_2 = L9_2(L10_2)
+      if "string" == L9_2 then
+        L9_2 = type
+        L10_2 = L8_2.trackName
+        L9_2 = L9_2(L10_2)
+        if "string" == L9_2 then
+          L9_2 = L12_1
+          L10_2 = A0_2
+          L11_2 = L8_2
+          L9_2 = L9_2(L10_2, L11_2)
+          if L9_2 then
+            goto lbl_48
+          end
+        end
+      end
+    end
+    L9_2 = false
+    do return L9_2 end
+    ::lbl_48::
+    L9_2 = {}
+    L9_2.location = "remote"
+    L10_2 = L8_2.sessionId
+    L9_2.sessionId = L10_2
+    L10_2 = L8_2.trackName
+    L9_2.trackName = L10_2
+    L3_2[L7_2] = L9_2
+  end
+  L4_2 = L8_1
+  L5_2 = "POST"
+  L6_2 = "/sessions/"
+  L7_2 = A1_2.sessionId
+  L8_2 = "/tracks/new"
+  L6_2 = L6_2 .. L7_2 .. L8_2
+  L7_2 = {}
+  L7_2.tracks = L3_2
+  L4_2 = L4_2(L5_2, L6_2, L7_2)
+  if L4_2 then
+    L5_2 = L4_2.sessionDescription
+    if L5_2 then
+      L5_2 = type
+      L6_2 = L4_2.tracks
+      L5_2 = L5_2(L6_2)
+      if "table" == L5_2 then
+        goto lbl_79
+      end
+    end
+  end
+  L5_2 = false
+  do return L5_2 end
+  ::lbl_79::
+  L5_2 = 1
+  L6_2 = L4_2.tracks
+  L6_2 = #L6_2
+  L7_2 = 1
+  for L8_2 = L5_2, L6_2, L7_2 do
+    L9_2 = L4_2.tracks
+    L9_2 = L9_2[L8_2]
+    L10_2 = L3_2[L8_2]
+    if L10_2 then
+      L11_2 = L9_2.errorCode
+      if L11_2 then
+      else
+        L11_2 = L9_2.trackName
+        if not L11_2 then
+          L11_2 = L10_2.trackName
+        end
+        L12_2 = L9_2.sessionId
+        if not L12_2 then
+          L12_2 = L10_2.sessionId
+        end
+        L13_2 = A2_2.tracks
+        L14_2 = "remote:"
+        L15_2 = L12_2
+        L16_2 = ":"
+        L17_2 = L11_2
+        L14_2 = L14_2 .. L15_2 .. L16_2 .. L17_2
+        L15_2 = {}
+        L15_2.location = "remote"
+        L16_2 = L9_2.mid
+        L15_2.mid = L16_2
+        L15_2.sessionId = L12_2
+        L15_2.trackName = L11_2
+        L13_2[L14_2] = L15_2
+      end
+    end
+  end
+  return L4_2
+end
+function L16_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2
+  L2_2 = A1_2.sessionDescription
+  L3_2 = type
+  L4_2 = L2_2
+  L3_2 = L3_2(L4_2)
+  if "table" == L3_2 then
+    L3_2 = L2_2.type
+    if "answer" == L3_2 then
+      L3_2 = type
+      L4_2 = L2_2.sdp
+      L3_2 = L3_2(L4_2)
+      if "string" == L3_2 then
+        L3_2 = L2_2.sdp
+        L3_2 = #L3_2
+        L4_2 = 200000
+        if not (L3_2 > L4_2) then
+          goto lbl_22
+        end
+      end
+    end
+  end
+  L3_2 = false
+  do return L3_2 end
+  ::lbl_22::
+  L3_2 = L8_1
+  L4_2 = "PUT"
+  L5_2 = "/sessions/"
+  L6_2 = A1_2.sessionId
+  L7_2 = "/renegotiate"
+  L5_2 = L5_2 .. L6_2 .. L7_2
+  L6_2 = {}
+  L6_2.sessionDescription = L2_2
+  L3_2 = L3_2(L4_2, L5_2, L6_2)
+  if not L3_2 then
+    L3_2 = false
+  end
+  return L3_2
+end
+function L17_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2
+  L2_2 = ReleaseRealtimeSession
+  L3_2 = A0_2
+  L4_2 = A1_2.sessionId
+  L2_2(L3_2, L4_2)
+  L2_2 = {}
+  return L2_2
+end
+function L18_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2
+  L3_2 = type
+  L4_2 = A1_2.mids
+  L3_2 = L3_2(L4_2)
+  if "table" ~= L3_2 then
+    L3_2 = {}
+    return L3_2
+  end
+  L3_2 = {}
+  L4_2 = {}
+  L5_2 = 1
+  L6_2 = math
+  L6_2 = L6_2.min
+  L7_2 = A1_2.mids
+  L7_2 = #L7_2
+  L8_2 = 16
+  L6_2 = L6_2(L7_2, L8_2)
+  L7_2 = 1
+  for L8_2 = L5_2, L6_2, L7_2 do
+    L9_2 = A1_2.mids
+    L9_2 = L9_2[L8_2]
+    L10_2 = type
+    L11_2 = L9_2
+    L10_2 = L10_2(L11_2)
+    if "string" == L10_2 then
+      L10_2 = #L3_2
+      L10_2 = L10_2 + 1
+      L11_2 = {}
+      L11_2.mid = L9_2
+      L3_2[L10_2] = L11_2
+      L4_2[L9_2] = true
+    end
+  end
+  L5_2 = #L3_2
+  if 0 == L5_2 then
+    L5_2 = {}
+    return L5_2
+  end
+  L5_2 = L8_1
+  L6_2 = "PUT"
+  L7_2 = "/sessions/"
+  L8_2 = A1_2.sessionId
+  L9_2 = "/tracks/close"
+  L7_2 = L7_2 .. L8_2 .. L9_2
+  L8_2 = {}
+  L8_2.tracks = L3_2
+  L8_2.force = true
+  L5_2 = L5_2(L6_2, L7_2, L8_2)
+  if not L5_2 then
+    L6_2 = false
+    return L6_2
+  end
+  L6_2 = pairs
+  L7_2 = A2_2.tracks
+  L6_2, L7_2, L8_2, L9_2 = L6_2(L7_2)
+  for L10_2, L11_2 in L6_2, L7_2, L8_2, L9_2 do
+    L12_2 = L11_2.mid
+    if L12_2 then
+      L12_2 = L11_2.mid
+      L12_2 = L4_2[L12_2]
+      if not L12_2 then
+      else
+        L12_2 = L11_2.location
+        if "local" == L12_2 then
+          L12_2 = L10_1
+          L13_2 = A1_2.sessionId
+          L14_2 = ":"
+          L15_2 = L11_2.trackName
+          L13_2 = L13_2 .. L14_2 .. L15_2
+          L12_2(L13_2)
+        end
+        L12_2 = A2_2.tracks
+        L12_2[L10_2] = nil
+      end
+    end
+  end
+  return L5_2
+end
+L19_1 = {}
+L19_1.createSession = L13_1
+L19_1.publish = L14_1
+L19_1.pull = L15_1
+L19_1.renegotiate = L16_1
+L19_1.release = L17_1
+L19_1.close = L18_1
+L20_1 = RegisterCallback
+L21_1 = "realtime:request"
+function L22_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L3_2 = L2_1
+  if not L3_2 then
+    L3_2 = false
+    return L3_2
+  end
+  L3_2 = L19_1
+  L3_2 = L3_2[A1_2]
+  if not L3_2 then
+    L4_2 = false
+    return L4_2
+  end
+  if "release" ~= A1_2 then
+    L4_2 = GetEquippedPhoneNumber
+    L5_2 = A0_2
+    L4_2 = L4_2(L5_2)
+    if not L4_2 then
+      L4_2 = false
+      return L4_2
+    end
+  end
+  if "createSession" == A1_2 then
+    L4_2 = L3_2
+    L5_2 = A0_2
+    return L4_2(L5_2)
+  end
+  L4_2 = type
+  L5_2 = A2_2
+  L4_2 = L4_2(L5_2)
+  if "table" == L4_2 then
+    L4_2 = type
+    L5_2 = A2_2.sessionId
+    L4_2 = L4_2(L5_2)
+    if "string" == L4_2 then
+      goto lbl_39
+    end
+  end
+  L4_2 = false
+  do return L4_2 end
+  ::lbl_39::
+  L5_2 = A2_2.sessionId
+  L4_2 = L3_1
+  L4_2 = L4_2[L5_2]
+  if L4_2 then
+    L5_2 = L4_2.source
+    if L5_2 == A0_2 then
+      goto lbl_49
+    end
+  end
+  L5_2 = false
+  do return L5_2 end
+  ::lbl_49::
+  L5_2 = L3_2
+  L6_2 = A0_2
+  L7_2 = A2_2
+  L8_2 = L4_2
+  return L5_2(L6_2, L7_2, L8_2)
+end
+L20_1(L21_1, L22_1)
+L20_1 = AddEventHandler
+L21_1 = "playerDropped"
+function L22_1()
+  local L0_2, L1_2, L2_2
+  L0_2 = source
+  L1_2 = ReleaseRealtimeSessions
+  L2_2 = L0_2
+  L1_2(L2_2)
+end
+L20_1(L21_1, L22_1)

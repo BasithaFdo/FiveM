@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="garage">
+<main>
+  <header class="masthead"><img src="icon.svg" class="app-icon" alt=""><div><span class="overline">Personal garage</span><h1>Save Cars</h1></div><button id="refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5"/></svg></button></header>
+  <p id="status" role="status"></p>
+  <section class="tools" aria-label="Filters and actions"><section class="garage-tools" aria-label="Vehicle storage">
+  <button id="open-save" type="button" aria-haspopup="dialog">Save current car</button>
+  <button id="store" type="button">Store loaded car</button>
+</section><label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="search" type="search" aria-label="Search saved builds" placeholder="Search saved builds"></label></section>
+  <section class="results" aria-labelledby="results-title">
+    <h2 id="results-title">Your garage <output id="count"></output></h2>
+    <div id="list"></div>
+    <div id="empty" hidden>No matches found.<button id="reset">Reset filters</button></div>
+  </section>
+  
+</main>
+<dialog class="lb-sheet" id="save-dialog" aria-labelledby="save-title"><h2 id="save-title">Save current car</h2><p>Sit in the driver’s seat. Reuse a name to update a build.</p>
+  <form id="save"><input id="build-name" required maxlength="48" placeholder="Build name" aria-label="Build name"><button type="submit">Save build</button></form><div class="dialog-actions"><button id="close-save" type="button">Cancel</button></div></dialog>
+<dialog class="lb-sheet" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+  <h2 id="delete-title">Delete saved build?</h2>
+  <p id="delete-description"></p>
+  <div class="dialog-actions"><button type="button" id="cancel-delete">Cancel</button><button type="button" id="confirm-delete">Delete</button></div>
+</dialog>
+</body>
+</html>

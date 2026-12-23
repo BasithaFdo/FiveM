@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeRoam Info</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="guide">
+<main>
+  <header class="masthead"><img src="icon.svg" class="app-icon" alt=""><div><span class="overline">Field guide</span><h1>FreeRoam Info</h1></div><button id="refresh" type="button" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5"/></svg></button></header>
+  <p id="status" role="status"></p>
+  <div class="guide-layout">
+  <div class="guide-content">
+  <section class="tools" aria-label="Filters and actions"><label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="search" type="search" aria-label="Search commands or keys" placeholder="Search commands or keys"></label><select id="category" aria-label="Category"><option value="">All categories</option></select></section>
+  <section class="results" aria-labelledby="results-title">
+    <h2 id="results-title">Commands & keys <output id="count"></output></h2>
+    <div id="list"></div>
+    <div id="empty" hidden>No matches found.<button id="reset">Reset filters</button></div>
+  </section>
+  
+  </div>
+  <aside class="tablet-categories" aria-labelledby="category-heading"><h2 id="category-heading">Main categories</h2><nav id="category-links" aria-label="Command categories"></nav></aside>
+  </div>
+</main>
+</body>
+</html>

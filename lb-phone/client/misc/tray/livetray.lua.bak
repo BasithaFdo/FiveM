@@ -1,0 +1,548 @@
+
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1
+L0_1 = {}
+L1_1 = {}
+L1_1.icon = true
+L1_1.title = true
+L1_1.text = true
+L1_1.color = true
+L1_1.progress = true
+L1_1.badge = true
+L1_1.expandable = true
+L1_1.buttons = true
+L1_1.duration = true
+L1_1.removable = true
+L1_1.embed = true
+L1_1.handlers = true
+function L2_1(A0_2)
+  local L1_2, L2_2, L3_2
+  if nil == A0_2 then
+    return
+  end
+  L1_2 = assert
+  L2_2 = type
+  L3_2 = A0_2
+  L2_2 = L2_2(L3_2)
+  L2_2 = "table" == L2_2
+  L3_2 = "options.embed must be a table"
+  L1_2(L2_2, L3_2)
+  L1_2 = assert
+  L2_2 = type
+  L3_2 = A0_2.url
+  L2_2 = L2_2(L3_2)
+  L2_2 = "string" == L2_2
+  L3_2 = "options.embed must contain either url or html"
+  L1_2(L2_2, L3_2)
+  L1_2 = A0_2.url
+  if L1_2 then
+    L1_2 = A0_2.html
+    if L1_2 then
+      L1_2 = error
+      L2_2 = "options.embed cannot contain both url and html"
+      L1_2(L2_2)
+    end
+  end
+  L1_2 = assert
+  L2_2 = A0_2.size
+  L2_2 = 3 == L2_2
+  L3_2 = "options.embed.size must be 3, 4 or 5"
+  L1_2(L2_2, L3_2)
+end
+function L3_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2
+  if nil == A0_2 then
+    L1_2 = nil
+    L2_2 = {}
+    return L1_2, L2_2
+  end
+  L1_2 = assert
+  L2_2 = type
+  L3_2 = A0_2
+  L2_2 = L2_2(L3_2)
+  L2_2 = "table" == L2_2
+  L3_2 = "options.buttons must be a table"
+  L1_2(L2_2, L3_2)
+  L1_2 = {}
+  L2_2 = {}
+  L3_2 = 1
+  L4_2 = #A0_2
+  L5_2 = 1
+  for L6_2 = L3_2, L4_2, L5_2 do
+    L7_2 = A0_2[L6_2]
+    L8_2 = assert
+    L9_2 = type
+    L10_2 = L7_2
+    L9_2 = L9_2(L10_2)
+    L9_2 = "table" == L9_2
+    L10_2 = "options.buttons["
+    L11_2 = L6_2
+    L12_2 = "] must be a table"
+    L10_2 = L10_2 .. L11_2 .. L12_2
+    L8_2(L9_2, L10_2)
+    L8_2 = assert
+    L9_2 = type
+    L10_2 = L7_2.id
+    L9_2 = L9_2(L10_2)
+    L9_2 = "string" == L9_2
+    L10_2 = "options.buttons["
+    L11_2 = L6_2
+    L12_2 = "].id must be a string"
+    L10_2 = L10_2 .. L11_2 .. L12_2
+    L8_2(L9_2, L10_2)
+    L8_2 = L7_2.click
+    if nil ~= L8_2 then
+      L8_2 = L7_2.id
+      L9_2 = L7_2.click
+      L2_2[L8_2] = L9_2
+    end
+    L8_2 = {}
+    L9_2 = L7_2.id
+    L8_2.id = L9_2
+    L9_2 = L7_2.label
+    L8_2.label = L9_2
+    L9_2 = L7_2.icon
+    L8_2.icon = L9_2
+    L9_2 = L7_2.color
+    L8_2.color = L9_2
+    L1_2[L6_2] = L8_2
+  end
+  L3_2 = L1_2
+  L4_2 = L2_2
+  return L3_2, L4_2
+end
+function L4_1(A0_2, A1_2, A2_2)
+  if "handlers" ~= A1_2 and "buttons" ~= A1_2 then
+    A0_2[A1_2] = A2_2
+  end
+end
+function L5_1(A0_2)
+  local L1_2, L2_2, L3_2
+  L1_2 = L0_1
+  L1_2[A0_2] = nil
+  L1_2 = SendNUIAction
+  L2_2 = "liveTray:remove"
+  L3_2 = A0_2
+  L1_2(L2_2, L3_2)
+end
+function L6_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = pairs
+  L2_2 = L0_1
+  L1_2, L2_2, L3_2, L4_2 = L1_2(L2_2)
+  for L5_2, L6_2 in L1_2, L2_2, L3_2, L4_2 do
+    L7_2 = L6_2.resourceName
+    if L7_2 == A0_2 then
+      L7_2 = L5_1
+      L8_2 = L5_2
+      L7_2(L8_2)
+    end
+  end
+end
+function L7_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2
+  L3_2 = L0_1
+  L3_2 = L3_2[A0_2]
+  if not L3_2 then
+    L4_2 = false
+    L5_2 = "Live tray does not exist"
+    return L4_2, L5_2
+  end
+  L4_2 = L3_2.resourceName
+  if L4_2 ~= A1_2 then
+    L4_2 = false
+    L5_2 = "Live tray was not created by "
+    L6_2 = A1_2
+    L5_2 = L5_2 .. L6_2
+    return L4_2, L5_2
+  end
+  L4_2 = pairs
+  L5_2 = A2_2
+  L4_2, L5_2, L6_2, L7_2 = L4_2(L5_2)
+  for L8_2 in L4_2, L5_2, L6_2, L7_2 do
+    L9_2 = L1_1
+    L9_2 = L9_2[L8_2]
+    if not L9_2 then
+      L9_2 = false
+      L10_2 = "Invalid live tray option: "
+      L11_2 = L8_2
+      L10_2 = L10_2 .. L11_2
+      return L9_2, L10_2
+    end
+  end
+  L4_2 = A2_2.embed
+  if nil ~= L4_2 then
+    L4_2 = L2_1
+    L5_2 = A2_2.embed
+    L4_2(L5_2)
+  end
+  L4_2 = A2_2.handlers
+  if nil ~= L4_2 then
+    L4_2 = assert
+    L5_2 = type
+    L6_2 = A2_2.handlers
+    L5_2 = L5_2(L6_2)
+    L5_2 = "table" == L5_2
+    L6_2 = "options.handlers must be a table"
+    L4_2(L5_2, L6_2)
+    L4_2 = A2_2.handlers
+    L3_2.handlers = L4_2
+  end
+  L4_2 = A2_2.buttons
+  if nil ~= L4_2 then
+    L4_2 = L3_1
+    L5_2 = A2_2.buttons
+    L4_2, L5_2 = L4_2(L5_2)
+    L6_2 = L3_2.data
+    L6_2.buttons = L4_2
+    L3_2.buttonHandlers = L5_2
+  end
+  L4_2 = {}
+  L4_2.id = A0_2
+  L5_2 = pairs
+  L6_2 = A2_2
+  L5_2, L6_2, L7_2, L8_2 = L5_2(L6_2)
+  for L9_2, L10_2 in L5_2, L6_2, L7_2, L8_2 do
+    L11_2 = L4_1
+    L12_2 = L3_2.data
+    L13_2 = L9_2
+    L14_2 = L10_2
+    L11_2(L12_2, L13_2, L14_2)
+    if "handlers" ~= L9_2 and "buttons" ~= L9_2 then
+      L4_2[L9_2] = L10_2
+    end
+  end
+  L5_2 = A2_2.buttons
+  if nil ~= L5_2 then
+    L5_2 = L3_2.data
+    L5_2 = L5_2.buttons
+    L4_2.buttons = L5_2
+  end
+  L5_2 = SendNUIAction
+  L6_2 = "liveTray:update"
+  L7_2 = L4_2
+  L5_2(L6_2, L7_2)
+  L5_2 = true
+  return L5_2
+end
+L8_1 = exports
+L9_1 = "ShowLiveTray"
+function L10_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = GetInvokingResource
+  L1_2 = L1_2()
+  if not L1_2 then
+    L1_2 = "lb-phone"
+  end
+  L2_2 = assert
+  L3_2 = type
+  L4_2 = A0_2
+  L3_2 = L3_2(L4_2)
+  L3_2 = "table" == L3_2
+  L4_2 = "options must be a table"
+  L2_2(L3_2, L4_2)
+  L2_2 = assert
+  L3_2 = type
+  L4_2 = A0_2.title
+  L3_2 = L3_2(L4_2)
+  L3_2 = "string" == L3_2
+  L4_2 = "options.title must be a string"
+  L2_2(L3_2, L4_2)
+  L2_2 = L2_1
+  L3_2 = A0_2.embed
+  L2_2(L3_2)
+  L2_2 = A0_2.handlers
+  if nil ~= L2_2 then
+    L2_2 = assert
+    L3_2 = type
+    L4_2 = A0_2.handlers
+    L3_2 = L3_2(L4_2)
+    L3_2 = "table" == L3_2
+    L4_2 = "options.handlers must be a table"
+    L2_2(L3_2, L4_2)
+  end
+  L2_2 = L3_1
+  L3_2 = A0_2.buttons
+  L2_2, L3_2 = L2_2(L3_2)
+  L4_2 = "livetray-"
+  L5_2 = math
+  L5_2 = L5_2.random
+  L6_2 = 1
+  L7_2 = 1000000000
+  L5_2 = L5_2(L6_2, L7_2)
+  L4_2 = L4_2 .. L5_2
+  L5_2 = L0_1
+  L6_2 = {}
+  L6_2.resourceName = L1_2
+  L7_2 = {}
+  L7_2.id = L4_2
+  L7_2.resourceName = L1_2
+  L8_2 = A0_2.icon
+  L7_2.icon = L8_2
+  L8_2 = A0_2.title
+  L7_2.title = L8_2
+  L8_2 = A0_2.text
+  L7_2.text = L8_2
+  L8_2 = A0_2.color
+  L7_2.color = L8_2
+  L8_2 = A0_2.progress
+  L7_2.progress = L8_2
+  L8_2 = A0_2.badge
+  L7_2.badge = L8_2
+  L8_2 = A0_2.expandable
+  L7_2.expandable = L8_2
+  L7_2.buttons = L2_2
+  L8_2 = A0_2.duration
+  L7_2.duration = L8_2
+  L8_2 = A0_2.removable
+  L7_2.removable = L8_2
+  L8_2 = A0_2.embed
+  L7_2.embed = L8_2
+  L6_2.data = L7_2
+  L7_2 = A0_2.handlers
+  if not L7_2 then
+    L7_2 = {}
+  end
+  L6_2.handlers = L7_2
+  L6_2.buttonHandlers = L3_2
+  L5_2[L4_2] = L6_2
+  L5_2 = SendNUIAction
+  L6_2 = "liveTray:show"
+  L7_2 = L0_1
+  L7_2 = L7_2[L4_2]
+  L7_2 = L7_2.data
+  L5_2(L6_2, L7_2)
+  return L4_2
+end
+L8_1(L9_1, L10_1)
+L8_1 = exports
+L9_1 = "UpdateLiveTray"
+function L10_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L3_2 = GetInvokingResource
+  L3_2 = L3_2()
+  if not A0_2 then
+    L4_2 = false
+    L5_2 = "No id provided"
+    return L4_2, L5_2
+  end
+  L4_2 = nil
+  L5_2 = type
+  L6_2 = A1_2
+  L5_2 = L5_2(L6_2)
+  if "table" == L5_2 then
+    L4_2 = A1_2
+  else
+    L5_2 = type
+    L6_2 = A1_2
+    L5_2 = L5_2(L6_2)
+    if "string" == L5_2 then
+      L5_2 = L1_1
+      L5_2 = L5_2[A1_2]
+      if not L5_2 then
+        L5_2 = false
+        L6_2 = "Invalid live tray option: "
+        L7_2 = A1_2
+        L6_2 = L6_2 .. L7_2
+        return L5_2, L6_2
+      end
+      L5_2 = {}
+      L5_2[A1_2] = A2_2
+      L4_2 = L5_2
+    else
+      L5_2 = false
+      L6_2 = "No update provided"
+      return L5_2, L6_2
+    end
+  end
+  L5_2 = L7_1
+  L6_2 = A0_2
+  L7_2 = L3_2
+  L8_2 = L4_2
+  return L5_2(L6_2, L7_2, L8_2)
+end
+L8_1(L9_1, L10_1)
+L8_1 = exports
+L9_1 = "RemoveLiveTray"
+function L10_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2
+  L1_2 = GetInvokingResource
+  L1_2 = L1_2()
+  if not A0_2 then
+    L2_2 = L6_1
+    L3_2 = L1_2
+    L2_2(L3_2)
+    L2_2 = true
+    return L2_2
+  end
+  L2_2 = L0_1
+  L2_2 = L2_2[A0_2]
+  if not L2_2 then
+    L3_2 = false
+    L4_2 = "Live tray does not exist"
+    return L3_2, L4_2
+  end
+  L3_2 = L2_2.resourceName
+  if L3_2 ~= L1_2 then
+    L3_2 = false
+    L4_2 = "Live tray was not created by "
+    L5_2 = L1_2
+    L4_2 = L4_2 .. L5_2
+    return L3_2, L4_2
+  end
+  L3_2 = L5_1
+  L4_2 = A0_2
+  L3_2(L4_2)
+  L3_2 = true
+  return L3_2
+end
+L8_1(L9_1, L10_1)
+L8_1 = RegisterNUICallback
+L9_1 = "LiveTray"
+function L10_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2, L6_2
+  L2_2 = A1_2
+  L3_2 = "ok"
+  L2_2(L3_2)
+  L2_2 = type
+  L3_2 = A0_2
+  L2_2 = L2_2(L3_2)
+  if "table" == L2_2 then
+    L2_2 = type
+    L3_2 = A0_2.id
+    L2_2 = L2_2(L3_2)
+    if "string" == L2_2 then
+      L2_2 = type
+      L3_2 = A0_2.action
+      L2_2 = L2_2(L3_2)
+      if "string" == L2_2 then
+        goto lbl_20
+      end
+    end
+  end
+  do return end
+  ::lbl_20::
+  L3_2 = A0_2.id
+  L2_2 = L0_1
+  L2_2 = L2_2[L3_2]
+  if L2_2 then
+    L3_2 = L2_2.resourceName
+    L4_2 = A0_2.resourceName
+    if L3_2 == L4_2 then
+      goto lbl_30
+    end
+  end
+  do return end
+  ::lbl_30::
+  L3_2 = A0_2.action
+  if "tap" == L3_2 then
+    L3_2 = L2_2.handlers
+    L3_2 = L3_2.tap
+    if L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.tap
+      L3_2()
+    end
+  else
+    L3_2 = A0_2.action
+    if "remove" == L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.remove
+      if L3_2 then
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.remove
+        L3_2()
+      end
+      L3_2 = L5_1
+      L4_2 = A0_2.id
+      L3_2(L4_2)
+    else
+      L3_2 = A0_2.action
+      if "autoHide" == L3_2 then
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.autoHide
+        if L3_2 then
+          L3_2 = L2_2.handlers
+          L3_2 = L3_2.autoHide
+          L3_2()
+        end
+        L3_2 = L5_1
+        L4_2 = A0_2.id
+        L3_2(L4_2)
+      else
+        L3_2 = A0_2.action
+        if "button" == L3_2 then
+          L3_2 = type
+          L4_2 = A0_2.buttonId
+          L3_2 = L3_2(L4_2)
+          L3_2 = L2_2.buttonHandlers
+          L4_2 = A0_2.buttonId
+          L3_2 = "string" == L3_2 and L3_2
+          if L3_2 then
+            L4_2 = L3_2
+            L4_2()
+          end
+        else
+          L3_2 = A0_2.action
+          if "update" == L3_2 then
+            L3_2 = type
+            L4_2 = A0_2.patch
+            L3_2 = L3_2(L4_2)
+            if "table" == L3_2 then
+              L3_2 = L7_1
+              L4_2 = A0_2.id
+              L5_2 = L2_2.resourceName
+              L6_2 = A0_2.patch
+              L3_2 = L3_2(L4_2, L5_2, L6_2)
+              if L3_2 then
+                L4_2 = L2_2.handlers
+                L4_2 = L4_2.update
+                if L4_2 then
+                  L4_2 = L2_2.handlers
+                  L4_2 = L4_2.update
+                  L5_2 = A0_2.patch
+                  L4_2(L5_2)
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  L3_2 = L2_2.handlers
+  L3_2 = L3_2.action
+  if L3_2 then
+    L3_2 = A0_2.action
+    if "button" == L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.action
+      L4_2 = A0_2.action
+      L5_2 = A0_2.buttonId
+      L3_2(L4_2, L5_2)
+    else
+      L3_2 = A0_2.action
+      if "update" == L3_2 then
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.action
+        L4_2 = A0_2.action
+        L5_2 = A0_2.patch
+        L3_2(L4_2, L5_2)
+      else
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.action
+        L4_2 = A0_2.action
+        L3_2(L4_2)
+      end
+    end
+  end
+end
+L8_1(L9_1, L10_1)
+L8_1 = AddEventHandler
+L9_1 = "onResourceStop"
+function L10_1(A0_2)
+  local L1_2, L2_2
+  L1_2 = L6_1
+  L2_2 = A0_2
+  L1_2(L2_2)
+end
+L8_1(L9_1, L10_1)

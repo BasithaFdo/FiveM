@@ -1,0 +1,471 @@
+
+local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1
+L0_1 = {}
+L1_1 = {}
+L1_1.title = true
+L1_1.artist = true
+L1_1.album = true
+L1_1.cover = true
+L1_1.duration = true
+L1_1.position = true
+L1_1.playing = true
+L1_1.color = true
+L1_1.permissions = true
+L1_1.handlers = true
+function L2_1(A0_2)
+  local L1_2, L2_2, L3_2
+  if nil == A0_2 then
+    return
+  end
+  L1_2 = assert
+  L2_2 = type
+  L3_2 = A0_2
+  L2_2 = L2_2(L3_2)
+  L2_2 = "table" == L2_2
+  L3_2 = "options.permissions must be a table"
+  L1_2(L2_2, L3_2)
+  L1_2 = assert
+  L2_2 = A0_2.seek
+  L2_2 = nil == L2_2
+  L3_2 = "options.permissions.seek must be a boolean"
+  L1_2(L2_2, L3_2)
+  L1_2 = assert
+  L2_2 = A0_2.next
+  L2_2 = nil == L2_2
+  L3_2 = "options.permissions.next must be a boolean"
+  L1_2(L2_2, L3_2)
+  L1_2 = assert
+  L2_2 = A0_2.previous
+  L2_2 = nil == L2_2
+  L3_2 = "options.permissions.previous must be a boolean"
+  L1_2(L2_2, L3_2)
+end
+function L3_1(A0_2, A1_2)
+  local L2_2
+  L2_2 = A1_2 or nil
+  if A1_2 then
+    L2_2 = A1_2.seek
+  end
+  A0_2.canSeek = L2_2
+  L2_2 = A1_2 or L2_2
+  if A1_2 then
+    L2_2 = A1_2.next
+  end
+  A0_2.canSkipNext = L2_2
+  L2_2 = A1_2 or L2_2
+  if A1_2 then
+    L2_2 = A1_2.previous
+  end
+  A0_2.canSkipPrev = L2_2
+end
+function L4_1(A0_2)
+  local L1_2, L2_2, L3_2
+  L1_2 = L0_1
+  L1_2[A0_2] = nil
+  L1_2 = SendNUIAction
+  L2_2 = "musicTray:remove"
+  L3_2 = A0_2
+  L1_2(L2_2, L3_2)
+end
+function L5_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
+  L1_2 = pairs
+  L2_2 = L0_1
+  L1_2, L2_2, L3_2, L4_2 = L1_2(L2_2)
+  for L5_2, L6_2 in L1_2, L2_2, L3_2, L4_2 do
+    L7_2 = L6_2.resourceName
+    if L7_2 == A0_2 then
+      L7_2 = L4_1
+      L8_2 = L5_2
+      L7_2(L8_2)
+    end
+  end
+end
+L6_1 = exports
+L7_1 = "ShowMusicTray"
+function L8_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2
+  L1_2 = GetInvokingResource
+  L1_2 = L1_2()
+  if not L1_2 then
+    L1_2 = "lb-phone"
+  end
+  L2_2 = assert
+  L3_2 = type
+  L4_2 = A0_2
+  L3_2 = L3_2(L4_2)
+  L3_2 = "table" == L3_2
+  L4_2 = "options must be a table"
+  L2_2(L3_2, L4_2)
+  L2_2 = assert
+  L3_2 = type
+  L4_2 = A0_2.title
+  L3_2 = L3_2(L4_2)
+  L3_2 = "string" == L3_2
+  L4_2 = "options.title must be a string"
+  L2_2(L3_2, L4_2)
+  L2_2 = A0_2.id
+  if nil ~= L2_2 then
+    L2_2 = assert
+    L3_2 = type
+    L4_2 = A0_2.id
+    L3_2 = L3_2(L4_2)
+    L3_2 = "string" == L3_2
+    L4_2 = "options.id must be a string"
+    L2_2(L3_2, L4_2)
+  end
+  L2_2 = L2_1
+  L3_2 = A0_2.permissions
+  L2_2(L3_2)
+  L2_2 = A0_2.handlers
+  if nil ~= L2_2 then
+    L2_2 = assert
+    L3_2 = type
+    L4_2 = A0_2.handlers
+    L3_2 = L3_2(L4_2)
+    L3_2 = "table" == L3_2
+    L4_2 = "options.handlers must be a table"
+    L2_2(L3_2, L4_2)
+  end
+  L2_2 = A0_2.id
+  if not L2_2 then
+    L2_2 = "music-"
+    L3_2 = math
+    L3_2 = L3_2.random
+    L4_2 = 1
+    L5_2 = 1000000000
+    L3_2 = L3_2(L4_2, L5_2)
+    L2_2 = L2_2 .. L3_2
+  end
+  L3_2 = L0_1
+  L3_2 = L3_2[L2_2]
+  if L3_2 then
+    L3_2 = false
+    L4_2 = "Music tray already exists"
+    return L3_2, L4_2
+  end
+  L3_2 = {}
+  L3_2.id = L2_2
+  L3_2.resourceName = L1_2
+  L4_2 = A0_2.title
+  L3_2.title = L4_2
+  L4_2 = A0_2.artist
+  L3_2.artist = L4_2
+  L4_2 = A0_2.album
+  L3_2.album = L4_2
+  L4_2 = A0_2.cover
+  L3_2.cover = L4_2
+  L4_2 = A0_2.duration
+  L3_2.duration = L4_2
+  L4_2 = A0_2.position
+  L3_2.position = L4_2
+  L4_2 = A0_2.playing
+  L3_2.playing = L4_2
+  L4_2 = A0_2.color
+  L3_2.color = L4_2
+  L4_2 = L3_1
+  L5_2 = L3_2
+  L6_2 = A0_2.permissions
+  L4_2(L5_2, L6_2)
+  L4_2 = L0_1
+  L5_2 = {}
+  L5_2.resourceName = L1_2
+  L5_2.data = L3_2
+  L6_2 = A0_2.handlers
+  if not L6_2 then
+    L6_2 = {}
+  end
+  L5_2.handlers = L6_2
+  L6_2 = A0_2.permissions
+  if not L6_2 then
+    L6_2 = {}
+  end
+  L5_2.permissions = L6_2
+  L4_2[L2_2] = L5_2
+  L4_2 = SendNUIAction
+  L5_2 = "musicTray:show"
+  L6_2 = L3_2
+  L4_2(L5_2, L6_2)
+  return L2_2
+end
+L6_1(L7_1, L8_1)
+L6_1 = exports
+L7_1 = "UpdateMusicTray"
+function L8_1(A0_2, A1_2, A2_2)
+  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2
+  L3_2 = GetInvokingResource
+  L3_2 = L3_2()
+  if not A0_2 then
+    L4_2 = false
+    L5_2 = "No id provided"
+    return L4_2, L5_2
+  end
+  L4_2 = L0_1
+  L4_2 = L4_2[A0_2]
+  if not L4_2 then
+    L5_2 = false
+    L6_2 = "Music tray does not exist"
+    return L5_2, L6_2
+  end
+  L5_2 = L4_2.resourceName
+  if L5_2 ~= L3_2 then
+    L5_2 = false
+    L6_2 = "Music tray was not created by "
+    L7_2 = L3_2
+    L6_2 = L6_2 .. L7_2
+    return L5_2, L6_2
+  end
+  L5_2 = nil
+  L6_2 = type
+  L7_2 = A1_2
+  L6_2 = L6_2(L7_2)
+  if "table" == L6_2 then
+    L5_2 = A1_2
+  else
+    L6_2 = type
+    L7_2 = A1_2
+    L6_2 = L6_2(L7_2)
+    if "string" == L6_2 then
+      L6_2 = L1_1
+      L6_2 = L6_2[A1_2]
+      if not L6_2 then
+        L6_2 = false
+        L7_2 = "Invalid music tray option: "
+        L8_2 = A1_2
+        L7_2 = L7_2 .. L8_2
+        return L6_2, L7_2
+      end
+      L6_2 = {}
+      L6_2[A1_2] = A2_2
+      L5_2 = L6_2
+    else
+      L6_2 = false
+      L7_2 = "No update provided"
+      return L6_2, L7_2
+    end
+  end
+  L6_2 = pairs
+  L7_2 = L5_2
+  L6_2, L7_2, L8_2, L9_2 = L6_2(L7_2)
+  for L10_2 in L6_2, L7_2, L8_2, L9_2 do
+    L11_2 = L1_1
+    L11_2 = L11_2[L10_2]
+    if not L11_2 then
+      L11_2 = false
+      L12_2 = "Invalid music tray option: "
+      L13_2 = L10_2
+      L12_2 = L12_2 .. L13_2
+      return L11_2, L12_2
+    end
+  end
+  L6_2 = L5_2.permissions
+  if nil ~= L6_2 then
+    L6_2 = L2_1
+    L7_2 = L5_2.permissions
+    L6_2(L7_2)
+    L6_2 = L5_2.permissions
+    L4_2.permissions = L6_2
+    L6_2 = L3_1
+    L7_2 = L4_2.data
+    L8_2 = L5_2.permissions
+    L6_2(L7_2, L8_2)
+  end
+  L6_2 = L5_2.handlers
+  if nil ~= L6_2 then
+    L6_2 = assert
+    L7_2 = type
+    L8_2 = L5_2.handlers
+    L7_2 = L7_2(L8_2)
+    L7_2 = "table" == L7_2
+    L8_2 = "options.handlers must be a table"
+    L6_2(L7_2, L8_2)
+    L6_2 = L5_2.handlers
+    L4_2.handlers = L6_2
+  end
+  L6_2 = {}
+  L6_2.id = A0_2
+  L7_2 = pairs
+  L8_2 = L5_2
+  L7_2, L8_2, L9_2, L10_2 = L7_2(L8_2)
+  for L11_2, L12_2 in L7_2, L8_2, L9_2, L10_2 do
+    if "permissions" ~= L11_2 and "handlers" ~= L11_2 then
+      L13_2 = L4_2.data
+      L13_2[L11_2] = L12_2
+      L6_2[L11_2] = L12_2
+    end
+  end
+  L7_2 = L5_2.permissions
+  if nil ~= L7_2 then
+    L7_2 = L4_2.data
+    L7_2 = L7_2.canSeek
+    L6_2.canSeek = L7_2
+    L7_2 = L4_2.data
+    L7_2 = L7_2.canSkipNext
+    L6_2.canSkipNext = L7_2
+    L7_2 = L4_2.data
+    L7_2 = L7_2.canSkipPrev
+    L6_2.canSkipPrev = L7_2
+  end
+  L7_2 = SendNUIAction
+  L8_2 = "musicTray:update"
+  L9_2 = L6_2
+  L7_2(L8_2, L9_2)
+  L7_2 = true
+  return L7_2
+end
+L6_1(L7_1, L8_1)
+L6_1 = exports
+L7_1 = "RemoveMusicTray"
+function L8_1(A0_2)
+  local L1_2, L2_2, L3_2, L4_2, L5_2
+  L1_2 = GetInvokingResource
+  L1_2 = L1_2()
+  if not A0_2 then
+    L2_2 = L5_1
+    L3_2 = L1_2
+    L2_2(L3_2)
+    L2_2 = true
+    return L2_2
+  end
+  L2_2 = L0_1
+  L2_2 = L2_2[A0_2]
+  if not L2_2 then
+    L3_2 = false
+    L4_2 = "Music tray does not exist"
+    return L3_2, L4_2
+  end
+  L3_2 = L2_2.resourceName
+  if L3_2 ~= L1_2 then
+    L3_2 = false
+    L4_2 = "Music tray was not created by "
+    L5_2 = L1_2
+    L4_2 = L4_2 .. L5_2
+    return L3_2, L4_2
+  end
+  L3_2 = L4_1
+  L4_2 = A0_2
+  L3_2(L4_2)
+  L3_2 = true
+  return L3_2
+end
+L6_1(L7_1, L8_1)
+L6_1 = RegisterNUICallback
+L7_1 = "MusicTray"
+function L8_1(A0_2, A1_2)
+  local L2_2, L3_2, L4_2, L5_2
+  L2_2 = A1_2
+  L3_2 = "ok"
+  L2_2(L3_2)
+  L2_2 = type
+  L3_2 = A0_2
+  L2_2 = L2_2(L3_2)
+  if "table" == L2_2 then
+    L2_2 = type
+    L3_2 = A0_2.id
+    L2_2 = L2_2(L3_2)
+    if "string" == L2_2 then
+      L2_2 = type
+      L3_2 = A0_2.action
+      L2_2 = L2_2(L3_2)
+      if "string" == L2_2 then
+        goto lbl_20
+      end
+    end
+  end
+  do return end
+  ::lbl_20::
+  L3_2 = A0_2.id
+  L2_2 = L0_1
+  L2_2 = L2_2[L3_2]
+  if L2_2 then
+    L3_2 = L2_2.resourceName
+    L4_2 = A0_2.resourceName
+    if L3_2 == L4_2 then
+      goto lbl_30
+    end
+  end
+  do return end
+  ::lbl_30::
+  L3_2 = A0_2.action
+  if "play" == L3_2 then
+    L3_2 = L2_2.handlers
+    L3_2 = L3_2.play
+    if L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.play
+      L3_2()
+  end
+  else
+    L3_2 = A0_2.action
+    if "pause" == L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.pause
+      if L3_2 then
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.pause
+        L3_2()
+    end
+    else
+      L3_2 = A0_2.action
+      if "next" == L3_2 then
+        L3_2 = L2_2.handlers
+        L3_2 = L3_2.next
+        if L3_2 then
+          L3_2 = L2_2.handlers
+          L3_2 = L3_2.next
+          L3_2()
+      end
+      else
+        L3_2 = A0_2.action
+        if "previous" == L3_2 then
+          L3_2 = L2_2.handlers
+          L3_2 = L3_2.previous
+          if L3_2 then
+            L3_2 = L2_2.handlers
+            L3_2 = L3_2.previous
+            L3_2()
+        end
+        else
+          L3_2 = A0_2.action
+          if "seek" == L3_2 then
+            L3_2 = L2_2.handlers
+            L3_2 = L3_2.seek
+            if L3_2 then
+              L3_2 = L2_2.handlers
+              L3_2 = L3_2.seek
+              L4_2 = A0_2.position
+              L3_2(L4_2)
+            end
+          end
+        end
+      end
+    end
+  end
+  L3_2 = L2_2.handlers
+  L3_2 = L3_2.action
+  if L3_2 then
+    L3_2 = A0_2.action
+    if "seek" == L3_2 then
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.action
+      L4_2 = A0_2.action
+      L5_2 = A0_2.position
+      L3_2(L4_2, L5_2)
+    else
+      L3_2 = L2_2.handlers
+      L3_2 = L3_2.action
+      L4_2 = A0_2.action
+      L3_2(L4_2)
+    end
+  end
+end
+L6_1(L7_1, L8_1)
+L6_1 = AddEventHandler
+L7_1 = "onResourceStop"
+function L8_1(A0_2)
+  local L1_2, L2_2
+  L1_2 = L5_1
+  L2_2 = A0_2
+  L1_2(L2_2)
+end
+L6_1(L7_1, L8_1)

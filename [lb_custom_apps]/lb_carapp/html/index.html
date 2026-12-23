@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Showroom</title>
+  <link rel="stylesheet" href="style.css?v=1.3.3" />
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 13l2-5a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 17 8l2 5"/>
+              <rect x="3" y="13" width="18" height="5" rx="2"/>
+              <circle cx="7" cy="18" r="1.5"/>
+              <circle cx="17" cy="18" r="1.5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Showroom</h1>
+            <p class="subtitle" id="vehicle-count">0 vehicles available</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="refresh-btn" class="icon-action" type="button" title="Refresh" aria-label="Refresh">↻</button>
+          <button id="open-add-btn" class="primary-pill" type="button">+ Add</button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm7.5 1-3.2-3.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <input id="search-input" type="search" placeholder="Search brand, model, or name..." autocomplete="off" />
+      </div>
+
+      <div class="toolbar-row">
+        <div class="status-pills" id="status-pills">
+          <button type="button" class="status-pill active" data-status="all">All</button>
+          <button type="button" class="status-pill" data-status="started">Online</button>
+          <button type="button" class="status-pill" data-status="stopped">Stopped</button>
+        </div>
+        <select id="sort-select" class="sort-select" aria-label="Sort vehicles">
+          <option value="name">A–Z</option>
+          <option value="price-asc">Price ↑</option>
+          <option value="price-desc">Price ↓</option>
+        </select>
+      </div>
+
+      <div class="category-strip" id="category-strip"></div>
+    </header>
+
+    <main class="app-content" id="app-content">
+      <div id="cars-list" class="cars-list"></div>
+      <div id="empty-state" class="empty-state hidden">No vehicles match your search.</div>
+    </main>
+
+    <div id="preview-bar" class="preview-bar hidden">
+      <div class="preview-bar-inner">
+        <span class="preview-status">3D Preview Active</span>
+        <button id="end-preview-btn" class="preview-exit-btn" type="button">Exit Preview</button>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation">
+      <button type="button" class="nav-item active" data-nav="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>All</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="started">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Online</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="stopped">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        <span>Stopped</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>Add</span>
+      </button>
+    </nav>
+
+    <div id="form-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 id="form-title">Add Vehicle</h2>
+          <button id="close-form-btn" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <form id="car-form" class="car-form">
+          <input type="hidden" id="field-id" />
+
+          <div class="form-row">
+            <label for="field-brand">Brand</label>
+            <input id="field-brand" type="text" placeholder="e.g. PEGASSI" maxlength="80" required />
+          </div>
+
+          <div class="form-row">
+            <label for="field-model">Spawn Model</label>
+            <input id="field-model" type="text" placeholder="e.g. zentorno" maxlength="80" required />
+          </div>
+
+          <div class="form-row">
+            <label for="field-label">Display Name</label>
+            <input id="field-label" type="text" placeholder="e.g. Zentorno" maxlength="120" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="field-category">Category</label>
+              <input id="field-category" type="text" placeholder="e.g. super" maxlength="60" />
+            </div>
+            <div class="form-row">
+              <label for="field-price">Price ($)</label>
+              <input id="field-price" type="number" min="0" step="1" placeholder="0" />
+            </div>
+          </div>
+
+          <button id="save-car-btn" class="submit-btn" type="submit">Save Vehicle</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="script.js?v=1.3.3"></script>
+</body>
+</html>

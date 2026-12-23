@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <path d="M26 42h76l-6 48a8 8 0 0 1-8 7H40a8 8 0 0 1-8-7L26 42Z" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M46 42v-4a18 18 0 0 1 36 0v4" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <rect x="42" y="57" width="44" height="22" rx="6" fill="#0f766e"/>
+  <text x="64" y="73" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#ffffff">24/7</text>
+</svg>

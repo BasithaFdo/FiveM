@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>24/7 Market</title>
+  <link rel="stylesheet" href="style.css?v=1.3.3" />
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">24/7</div>
+          <div class="brand-text">
+            <h1>24/7 Market</h1>
+            <p class="subtitle" id="balance-pill">Bank $0 · Cash $0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap" id="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm7.5 1-3.2-3.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <input id="search-input" type="search" placeholder="Search items, weapons, ammo..." autocomplete="off" />
+      </div>
+
+      <div class="category-strip" id="category-strip"></div>
+    </header>
+
+    <main class="app-content" id="app-content">
+      <div id="items-grid" class="items-grid"></div>
+      <div id="empty-state" class="empty-state hidden">No items match your search.</div>
+    </main>
+
+    <footer id="cart-bar" class="cart-bar hidden">
+      <button id="open-cart-btn" class="cart-bar-btn" type="button">
+        <span class="cart-bar-left">
+          <span class="cart-count" id="cart-count">0</span>
+          <span class="cart-label">Review Order</span>
+        </span>
+        <span class="cart-total" id="cart-total">$0</span>
+      </button>
+    </footer>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation">
+      <button type="button" class="nav-item active" data-nav="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-4h14l2 4"/><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M9 21V13h6v8"/></svg>
+        <span>Market</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="weapons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Weapons</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span>Order <b id="nav-bag-count" class="nav-badge hidden">0</b></span>
+      </button>
+    </nav>
+
+    <div id="cart-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2>Order Summary</h2>
+          <button id="close-cart-btn" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="payment-section">
+          <span class="payment-label">Payment Method</span>
+          <div class="payment-toggle" id="payment-toggle">
+            <button type="button" class="pay-btn active" data-method="bank">Bank</button>
+            <button type="button" class="pay-btn" data-method="cash">Cash</button>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <div class="total-row">
+            <span>Total</span>
+            <strong id="sheet-total">$0</strong>
+          </div>
+          <button id="checkout-btn" class="checkout-btn" type="button">Place Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js?v=1.3.3"></script>
+</body>
+</html>
